@@ -12,6 +12,11 @@
 
 ## 실행 방법
 
+> **⚠️ 포트 확인 필수**  
+> `npm run dev` 실행 후 **터미널에 출력되는 `Local:` 주소를 반드시 확인**하세요.  
+> Next.js는 3000번 포트가 사용 중이면 3001, 3002 등 **다른 포트로 자동 변경**됩니다.  
+> 브라우저에서 예전에 열어둔 주소(`localhost:3000` 등)로 접속하면 API가 프론트엔드 자신에게 가 404가 날 수 있습니다. **매번 터미널 로그의 Local 주소로 접속**하세요.
+
 ### 1. 백엔드(chat-service) 먼저 실행
 
 이 프론트엔드는 백엔드 API가 `http://localhost:3001`에서 떠 있어야 정상 동작합니다. 백엔드 레포에서 아래 중 한 가지 방법으로 먼저 실행해주세요.
@@ -25,15 +30,20 @@ npm run start:dev
 
 ### 2. 프론트엔드 환경변수 설정
 
-이 레포 루트에 `.env.local.example`을 복사해 `.env.local`을 만듭니다.
+`.env.local`이 없으면 `npm run dev` 실행 시 `.env.local.example`을 자동으로 복사합니다.  
+그래도 아래 내용이 맞는지 한 번 확인하세요.
+
+```
+NEXT_PUBLIC_API_URL=http://localhost:3001
+```
+
+수동으로 만들려면:
 
 ```bash
 cp .env.local.example .env.local
 ```
 
-```
-NEXT_PUBLIC_API_URL=http://localhost:3001
-```
+`NEXT_PUBLIC_API_URL`이 비어 있으면 API 요청이 백엔드가 아닌 **프론트엔드 자신**으로 가 404가 발생합니다. 앱 시작 시 콘솔에 경고가 출력됩니다.
 
 ### 3. 설치 및 실행
 
@@ -42,7 +52,7 @@ npm install
 npm run dev
 ```
 
-기본적으로 `http://localhost:3000`에서 실행됩니다. (해당 포트가 이미 사용 중이면 Next.js가 자동으로 다른 포트를 안내합니다. 백엔드가 3001번을 쓰고 있다면 `npm run dev -- -p 3002`처럼 포트를 지정해 충돌을 피하세요.)
+실행 후 터미널에 표시되는 **`Local: http://localhost:XXXX`** 주소로 접속하세요. 포트는 실행마다 달라질 수 있습니다.
 
 ## 화면 구성 및 구현 내용
 
