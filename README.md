@@ -1,6 +1,7 @@
 # chat-service-web
 
 실시간 CS 상담 및 자동 배정 시스템의 프론트엔드입니다. Next.js 14(App Router) + TypeScript + Tailwind CSS로 작성되었으며, 별도 레포인 백엔드(`chat-service`, NestJS)와 REST API / Socket.io로 연동합니다.
+https://chat-service.shop → Vercel (Next.js 프론트엔드)
 
 ## 기술 스택
 
